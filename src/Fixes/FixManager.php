@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Hard-coded registry of the nine free fix classes (proposal §5.6). The only
+ * Hard-coded registry of the free fix classes (proposal §5.6). The only
  * place fixes are instantiated; loops on `init` and calls `register()` only
  * on fixes that are enabled.
  */
@@ -28,6 +28,10 @@ class FixManager {
 		SkipLinkFix::class,
 		ZoomUnblockFix::class,
 		PositiveTabindexFix::class,
+		NewTabWarningFix::class,
+		FormFieldLabelsFix::class,
+		LinkUnderlineFix::class,
+		ReducedMotionFix::class,
 	);
 
 	/**
@@ -80,7 +84,7 @@ class FixManager {
 	}
 
 	/**
-	 * Instantiate all nine free fixes.
+	 * Instantiate every free fix.
 	 *
 	 * @return AbstractFix[]
 	 */

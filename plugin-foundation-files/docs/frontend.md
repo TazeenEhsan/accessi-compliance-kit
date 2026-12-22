@@ -30,7 +30,7 @@ Every fix extends `src/Fixes/AbstractFix.php`:
 
 `FixManager` instantiates all fixes on `init` and calls `register()` on enabled ones. Fixes never interact with each other. **All ship disabled** (proposal §9). Fixes must repair markup — never hide violations with JS (proposal §4.3).
 
-## 4. The Six Free Fixes (proposal §4.1)
+## 4. The Free Fixes (proposal §4.1; 4.7–4.13 added in 1.1.0 and 1.2.0)
 
 ### 4.1 ProductImageAltFix — context: product
 Fallback `alt` attributes for product images using the product title.
@@ -56,11 +56,32 @@ Hook: WooCommerce price output filter (e.g. `woocommerce_get_price_html`); guard
 Fix empty link anchors, e.g. product image links with no accessible name (proposal §4.1).
 Mechanism: for WooCommerce loop product links, append `screen-reader-text` span with the product title (via the relevant WC loop filters); generic empty anchors handled by the same front-end script as 4.4 where server-side filtering can't reach.
 
-Implementation note: fixes 4.4 and 4.6 need a tiny front-end JS file in addition to PHP filters (themes render icons client-side and markup varies). Keep it dependency-free, a few KB, enqueued only when those fixes are enabled. This is markup *repair* consistent with §5.6 — not an overlay widget.
+### 4.7 SkipLinkFix — context: global (1.1.0)
+Hidden "Skip to main content" link printed on `wp_body_open`; the fixes bundle reveals it only when a main landmark exists and the theme has no skip link of its own (WCAG 2.4.1).
+
+### 4.8 ZoomUnblockFix — context: global (1.1.0)
+Removes `user-scalable=no` and `maximum-scale` below 2 from a viewport meta tag printed through `wp_head` (WCAG 1.4.4).
+
+### 4.9 PositiveTabindexFix — context: global (1.1.0)
+Fixes bundle resets `tabindex` > 0 to 0, keeping the original in `data-tsakw-original-tabindex`; watches for later DOM changes (WCAG 2.4.3).
+
+### 4.10 NewTabWarningFix — context: global (1.2.0)
+Fixes bundle appends a visually hidden " (opens in a new tab)" span (or extends `aria-label`) on `a[target=_blank]` links that already have a name. Skips links whose name already mentions a new tab/window and links named via `aria-labelledby`. Runs after 4.6 and on later-added links (WCAG 3.2.5, technique G201).
+
+### 4.11 FormFieldLabelsFix — context: cart, product, global (1.2.0)
+Fixes bundle gives inputs/selects/textareas with no accessible name (no `aria-label`, `aria-labelledby`, non-empty `<label>` or `title`) an `aria-label` from the placeholder, or the translated "Search" for search boxes. Checkout fields stay with 4.2 (WCAG 1.3.1, 3.3.2, 4.1.2).
+
+### 4.12 LinkUnderlineFix — context: product, global (1.2.0)
+`frontend-fixes.css` underlines `a` inside `p, li, td, dd, blockquote, figcaption` within content containers (`.entry-content`, `.wp-block-post-content`, product short description, product tabs, review text, comments), excluding `.button`, `.wp-block-button__link`, `.wp-element-button`, `[role=button]` (WCAG 1.4.1).
+
+### 4.13 ReducedMotionFix — context: global (1.2.0)
+Inside `@media (prefers-reduced-motion: reduce)` only: near-zero animation/transition durations and `scroll-behavior: auto`. Fixes bundle, when the media query matches, removes `autoplay`, pauses `video[autoplay]` and shows controls (WCAG 2.3.3, 2.2.2). No effect for visitors without the OS setting.
+
+Implementation note: fixes 4.4, 4.6, 4.7, 4.9, 4.10, 4.11 and 4.13 need a tiny front-end JS file in addition to PHP filters (themes render icons client-side and markup varies). Keep it dependency-free, a few KB, enqueued only when those fixes are enabled. This is markup *repair* consistent with §5.6 — not an overlay widget.
 
 ## 5. Theme Compatibility (proposal §6 Phase 2, §11)
 
-- Test matrix for every fix: Storefront, Astra, Kadence — individually enabled, then all six together. Front end must not visually break (launch criterion §11).
+- Test matrix for every fix: Storefront, Astra, Kadence — individually enabled, then all together. Front end must not visually break (launch criterion §11).
 - Fixes must be defensive: bail silently if expected markup isn't found; never throw in the theme's render path.
 - If a fix would ever require `woocommerce_locate_template` overrides, treat that as last resort (proposal §5.4 "use sparingly") and prefer filters.
 

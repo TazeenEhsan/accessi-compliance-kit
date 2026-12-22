@@ -65,4 +65,47 @@ abstract class AbstractFix {
 
 		return ! empty( $active_fixes[ $this->id() ] );
 	}
+
+	/**
+	 * Enqueue the shared `fixes` front-end bundle and localize this fix's
+	 * data under `$object_name`. Bails quietly when the bundle is not built.
+	 *
+	 * @param string $object_name JS global the bundle reads this fix's data from.
+	 * @param array  $data        Data to localize; should include `enabled => true`.
+	 * @return void
+	 */
+	protected function enqueue_fixes_bundle( $object_name, array $data ) {
+		$asset_file = TSAKW_PATH . 'build/fixes.asset.php';
+
+		if ( ! file_exists( $asset_file ) ) {
+			return;
+		}
+
+		$asset = require $asset_file;
+
+		wp_enqueue_script(
+			'tazeen-store-accessibility-kit-for-woocommerce-fixes',
+			TSAKW_URL . 'build/fixes.js',
+			$asset['dependencies'],
+			$asset['version'],
+			true
+		);
+
+		wp_localize_script( 'tazeen-store-accessibility-kit-for-woocommerce-fixes', $object_name, $data );
+	}
+
+	/**
+	 * Enqueue the shared `frontend-fixes.css` stylesheet, whose rules are all
+	 * scoped to per-fix `body_class` flags.
+	 *
+	 * @return void
+	 */
+	protected function enqueue_fixes_stylesheet() {
+		wp_enqueue_style(
+			'tazeen-store-accessibility-kit-for-woocommerce-frontend-fixes',
+			TSAKW_URL . 'assets/css/frontend-fixes.css',
+			array(),
+			TSAKW_VERSION
+		);
+	}
 }

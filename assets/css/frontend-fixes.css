@@ -26,3 +26,31 @@
 	outline: 3px solid #005fcc;
 	outline-offset: 2px;
 }
+
+/* Underline links in text (accessibility_compliance_kit_for_woocommerce_active_fixes["link_underline"]) — WCAG 1.4.1 */
+
+.tazeen-store-accessibility-kit-for-woocommerce-fix-link_underline :is(.entry-content, .wp-block-post-content, .page-content, .term-description, .woocommerce-product-details__short-description, .woocommerce-Tabs-panel, .woocommerce-review__text, .comment-content) :is(p, li, td, dd, blockquote, figcaption) a:not(.button):not(.wp-block-button__link):not(.wp-element-button):not([role="button"]) {
+	text-decoration: underline;
+	text-decoration-thickness: max(1px, 0.0625em);
+	text-underline-offset: 0.15em;
+}
+
+/* Respect "reduce motion" (accessibility_compliance_kit_for_woocommerce_active_fixes["reduced_motion"]) — WCAG 2.3.3. Only applies when the visitor's device asks for reduced motion. */
+
+@media (prefers-reduced-motion: reduce) {
+
+	html:has(body.tazeen-store-accessibility-kit-for-woocommerce-fix-reduced_motion) {
+		scroll-behavior: auto !important;
+	}
+
+	.tazeen-store-accessibility-kit-for-woocommerce-fix-reduced_motion *,
+	.tazeen-store-accessibility-kit-for-woocommerce-fix-reduced_motion *::before,
+	.tazeen-store-accessibility-kit-for-woocommerce-fix-reduced_motion *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		animation-delay: 0s !important;
+		transition-duration: 0.01ms !important;
+		transition-delay: 0s !important;
+		scroll-behavior: auto !important;
+	}
+}

@@ -16,7 +16,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Icon-only controls vary too much by theme for a server-side filter to
  * reach reliably, so this fix enqueues the small `fixes` front-end bundle
  * (docs/frontend.md §4.4) which adds an `aria-label` to recognized
- * icon-only cart/search/wishlist controls that have no accessible name.
+ * icon-only cart/search/wishlist controls that have no accessible name, and
+ * to quantity steppers whose only text is a bare "+" or "−".
  * This repairs real markup; it does not hide anything (proposal §4.3).
  */
 class IconButtonAriaFix extends AbstractFix {
@@ -42,7 +43,7 @@ class IconButtonAriaFix extends AbstractFix {
 	 */
 	public function description() {
 		// phpcs:ignore Generic.Files.LineLength.TooLong -- single translatable string, cannot be wrapped without breaking translation context.
-		return __( 'Adds accessible names to icon-only cart, search, and wishlist controls.', 'tazeen-store-accessibility-kit-for-woocommerce' );
+		return __( 'Adds accessible names to icon-only cart, search, and wishlist controls, and to "+" / "−" quantity buttons.', 'tazeen-store-accessibility-kit-for-woocommerce' );
 	}
 
 	/**
@@ -90,6 +91,8 @@ class IconButtonAriaFix extends AbstractFix {
 					'cart'     => __( 'Cart', 'tazeen-store-accessibility-kit-for-woocommerce' ),
 					'search'   => __( 'Search', 'tazeen-store-accessibility-kit-for-woocommerce' ),
 					'wishlist' => __( 'Wishlist', 'tazeen-store-accessibility-kit-for-woocommerce' ),
+					'increase' => __( 'Increase quantity', 'tazeen-store-accessibility-kit-for-woocommerce' ),
+					'decrease' => __( 'Decrease quantity', 'tazeen-store-accessibility-kit-for-woocommerce' ),
 				),
 			)
 		);

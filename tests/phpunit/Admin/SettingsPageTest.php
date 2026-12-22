@@ -123,6 +123,10 @@ class SettingsPageTest extends TestCase {
 				'skip_link'           => false,
 				'zoom_unblock'        => false,
 				'positive_tabindex'   => false,
+				'new_tab_warning'     => false,
+				'form_field_labels'   => false,
+				'link_underline'      => false,
+				'reduced_motion'      => false,
 			),
 			$result
 		);

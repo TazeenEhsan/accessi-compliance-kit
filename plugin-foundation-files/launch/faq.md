@@ -26,7 +26,7 @@ No. Overlays add a floating toolbar and scripts that mask problems without fixin
 
 Yes — the plugin targets WooCommerce stores specifically. Requirements: WordPress 6.5+, WooCommerce 8.0+, PHP 7.4+.
 
-### Why are all nine fixes off by default?
+### Why are all fixes off by default?
 
 Because every theme is different and we never alter your store without explicit opt-in. Recommended flow: run a scan, enable one fix, spot-check your store, repeat. Each fix switches off just as instantly.
 

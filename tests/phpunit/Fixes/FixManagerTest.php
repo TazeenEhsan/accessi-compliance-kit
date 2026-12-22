@@ -113,7 +113,7 @@ class FixManagerTest extends TestCase {
 		$this->assertSame( array( 'existing' ), $classes );
 	}
 
-	public function test_fix_ids_lists_all_nine_free_fixes() {
+	public function test_fix_ids_lists_all_free_fixes() {
 		$this->assertSame(
 			array(
 				'product_image_alt',
@@ -125,6 +125,10 @@ class FixManagerTest extends TestCase {
 				'skip_link',
 				'zoom_unblock',
 				'positive_tabindex',
+				'new_tab_warning',
+				'form_field_labels',
+				'link_underline',
+				'reduced_motion',
 			),
 			FixManager::fix_ids()
 		);

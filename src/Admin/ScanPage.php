@@ -85,6 +85,7 @@ class ScanPage {
 			'exportUrl'      => ScanExporter::download_url(),
 			'reviewPrompt'   => ( new ReviewPrompt( new ScanStorage() ) )->localized_data(),
 			'prefillUrl'     => $this->prefill_url(),
+			'storePages'     => $this->store_pages(),
 			'lastScanId'     => Options::get_last_scan_id(),
 			'scanQueryVar'   => ScannerAssets::QUERY_VAR,
 			'nonces'         => array(
@@ -151,6 +152,137 @@ class ScanPage {
 			},
 			FixManager::all_fixes()
 		);
+	}
+
+	/**
+	 * The key pages of the store, offered as one-click scan targets and used by
+	 * "Scan all key store pages": home, shop, newest product, a product
+	 * category, cart, checkout and My Account. Pages that don't exist or aren't
+	 * published are left out.
+	 *
+	 * @return array[] List of `array( 'label' => string, 'url' => string )`.
+	 */
+	private function store_pages() {
+		$pages = array(
+			array(
+				'label' => __( 'Home', 'tazeen-store-accessibility-kit-for-woocommerce' ),
+				'url'   => home_url( '/' ),
+			),
+		);
+
+		$shop = $this->woocommerce_page_url( 'shop' );
+
+		if ( $shop ) {
+			$pages[] = array(
+				'label' => __( 'Shop', 'tazeen-store-accessibility-kit-for-woocommerce' ),
+				'url'   => $shop,
+			);
+		}
+
+		$product = $this->newest_product_url();
+
+		if ( $product ) {
+			$pages[] = array(
+				'label' => __( 'Product', 'tazeen-store-accessibility-kit-for-woocommerce' ),
+				'url'   => $product,
+			);
+		}
+
+		$category = $this->product_category_url();
+
+		if ( $category ) {
+			$pages[] = array(
+				'label' => __( 'Category', 'tazeen-store-accessibility-kit-for-woocommerce' ),
+				'url'   => $category,
+			);
+		}
+
+		$wc_pages = array(
+			'cart'      => __( 'Cart', 'tazeen-store-accessibility-kit-for-woocommerce' ),
+			'checkout'  => __( 'Checkout', 'tazeen-store-accessibility-kit-for-woocommerce' ),
+			'myaccount' => __( 'My account', 'tazeen-store-accessibility-kit-for-woocommerce' ),
+		);
+
+		foreach ( $wc_pages as $key => $label ) {
+			$url = $this->woocommerce_page_url( $key );
+
+			if ( $url ) {
+				$pages[] = array(
+					'label' => $label,
+					'url'   => $url,
+				);
+			}
+		}
+
+		return $pages;
+	}
+
+	/**
+	 * Permalink of a published WooCommerce page (`shop`, `cart`, `checkout`, `myaccount`).
+	 *
+	 * @param string $key WooCommerce page key.
+	 * @return string Empty when the page isn't set up or published.
+	 */
+	private function woocommerce_page_url( $key ) {
+		if ( ! function_exists( 'wc_get_page_id' ) ) {
+			return '';
+		}
+
+		$page_id = (int) wc_get_page_id( $key );
+
+		if ( $page_id <= 0 || 'publish' !== get_post_status( $page_id ) ) {
+			return '';
+		}
+
+		return (string) get_permalink( $page_id );
+	}
+
+	/**
+	 * Permalink of the most recently published product.
+	 *
+	 * @return string Empty when the store has no published products.
+	 */
+	private function newest_product_url() {
+		if ( ! function_exists( 'wc_get_products' ) ) {
+			return '';
+		}
+
+		$ids = wc_get_products(
+			array(
+				'status'  => 'publish',
+				'limit'   => 1,
+				'orderby' => 'date',
+				'order'   => 'DESC',
+				'return'  => 'ids',
+			)
+		);
+
+		return empty( $ids ) ? '' : (string) get_permalink( (int) $ids[0] );
+	}
+
+	/**
+	 * Link to the product category with the most products.
+	 *
+	 * @return string Empty when there is no non-empty product category.
+	 */
+	private function product_category_url() {
+		$terms = get_terms(
+			array(
+				'taxonomy'   => 'product_cat',
+				'hide_empty' => true,
+				'orderby'    => 'count',
+				'order'      => 'DESC',
+				'number'     => 1,
+			)
+		);
+
+		if ( is_wp_error( $terms ) || empty( $terms ) ) {
+			return '';
+		}
+
+		$link = get_term_link( $terms[0] );
+
+		return is_wp_error( $link ) ? '' : (string) $link;
 	}
 
 	/**

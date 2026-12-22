@@ -275,3 +275,123 @@
 	display: block;
 	object-fit: cover;
 }
+
+/* Scan tab: key store pages, viewport and batch results */
+
+.tazeen-store-accessibility-kit-for-woocommerce-store-pages {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	align-items: center;
+	margin: 8px 0 16px;
+}
+
+.tazeen-store-accessibility-kit-for-woocommerce-store-pages-label {
+	margin-right: 4px;
+	font-weight: 600;
+}
+
+.tazeen-store-accessibility-kit-for-woocommerce-scan-runner .components-select-control {
+	max-width: 320px;
+	margin-bottom: 16px;
+}
+
+.tazeen-store-accessibility-kit-for-woocommerce-scan-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.tazeen-store-accessibility-kit-for-woocommerce-batch-progress {
+	font-weight: 600;
+}
+
+.tazeen-store-accessibility-kit-for-woocommerce-batch-table {
+	max-width: 900px;
+	margin: 16px 0;
+}
+
+.tazeen-store-accessibility-kit-for-woocommerce-batch-table caption {
+	padding: 8px 0;
+	font-weight: 600;
+	text-align: left;
+}
+
+/* Contrast tab */
+
+.tazeen-store-accessibility-kit-for-woocommerce-contrast {
+	max-width: 760px;
+}
+
+.tazeen-store-accessibility-kit-for-woocommerce-contrast h2 {
+	margin: 0;
+	font-size: 1.1em;
+}
+
+.tazeen-store-accessibility-kit-for-woocommerce-contrast-fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: flex-end;
+}
+
+.tazeen-store-accessibility-kit-for-woocommerce-color-field {
+	display: flex;
+	gap: 8px;
+	align-items: flex-end;
+}
+
+.tazeen-store-accessibility-kit-for-woocommerce-color-field input[type="color"] {
+	width: 40px;
+	height: 32px;
+	padding: 0;
+	border: 1px solid #8c8f94;
+	border-radius: 2px;
+	cursor: pointer;
+}
+
+.tazeen-store-accessibility-kit-for-woocommerce-contrast-ratio {
+	margin: 20px 0 8px;
+	font-size: 1.6em;
+	font-weight: 600;
+}
+
+.tazeen-store-accessibility-kit-for-woocommerce-contrast-preview {
+	padding: 16px;
+	border: 2px solid;
+	border-radius: 4px;
+}
+
+.tazeen-store-accessibility-kit-for-woocommerce-contrast-checks {
+	margin: 16px 0;
+}
+
+.tazeen-store-accessibility-kit-for-woocommerce-contrast-checks li {
+	padding-left: 8px;
+	border-left: 4px solid;
+}
+
+.tazeen-store-accessibility-kit-for-woocommerce-contrast-checks li.is-pass {
+	border-left-color: #00a32a;
+}
+
+.tazeen-store-accessibility-kit-for-woocommerce-contrast-checks li.is-fail {
+	border-left-color: #d63638;
+}
+
+.tazeen-store-accessibility-kit-for-woocommerce-contrast-suggestion {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.tazeen-store-accessibility-kit-for-woocommerce-swatch {
+	display: inline-block;
+	width: 24px;
+	height: 24px;
+	border: 1px solid #8c8f94;
+	border-radius: 2px;
+}
+

@@ -154,6 +154,23 @@ Legend: tasks marked **(Pro)** are Phase 5+ and must not be started before the f
 
 ---
 
+### 4.4 Release 1.2.0 — Growth features (2026-12-22, requested by the plugin owner after a competitor review of Accessibility Tool Kit, WP Accessibility and Ally)
+
+Scope note: these were added at the owner's request to compete for installs, outside the original proposal. The no-overlay rule (AI_RULES §2.2) still holds: no visitor toolbar or widget was added. Several items overlap the Pro roadmap and are now free: multi-viewport scanning (5.2, partly: 2 viewports), key-page discovery for a one-click multi-page scan (5.2, partly: fixed list of up to 7 pages, no crawler, queue or schedule), and quantity button labels (5.3, partly: names only).
+
+- [x] `NewTabWarningFix` (WCAG 3.2.5): hidden "(opens in a new tab)" text on `target="_blank"` links that have a name; never duplicates an existing warning; watches for links added later. Unit-tested; behaviour checked in jsdom.
+- [x] `FormFieldLabelsFix` (WCAG 1.3.1/4.1.2): `aria-label` from placeholder (or "Search" for search boxes) on fields with no accessible name; labelled fields untouched. Unit-tested; behaviour checked in jsdom.
+- [x] `LinkUnderlineFix` (WCAG 1.4.1): scoped CSS underlines links inside text containers; buttons and menus excluded. Unit-tested.
+- [x] `ReducedMotionFix` (WCAG 2.3.3/2.2.2): under `prefers-reduced-motion: reduce` only, near-zero animations/transitions, no smooth scroll, autoplay videos paused with controls shown. Unit-tested; video behaviour checked in jsdom.
+- [x] `IconButtonAriaFix` extended: "Increase/Decrease quantity" on quantity steppers whose only text is a bare +/− symbol. Checked in jsdom.
+- [x] `AbstractFix::enqueue_fixes_bundle()` / `enqueue_fixes_stylesheet()` helpers (used by the new fixes; older fixes unchanged).
+- [x] Scan tab: key store page buttons (`ScanPage::store_pages()`), "Scan all key store pages" sequential batch with per-page results table, Desktop (1280px) / Mobile (390px) viewport. Iframe logic moved to `assets/js/src/admin/utils/iframeScan.js`; the scan iframe now lays out at a real width instead of 1px.
+- [x] Contrast tab (`ContrastChecker.jsx`): WCAG 1.4.3/1.4.6/1.4.11 pass/fail and closest passing text color. Client-side only.
+- [x] `Admin/MediaAltColumn.php`: "Alt text" column and "Missing alt text" filter in Media → Library list view. Unit-tested.
+- [x] readme.txt rewritten; User Guide updated; version bumped to 1.2.0.
+- [ ] Manual browser pass on a real install: batch scan of all key pages at both viewports (incl. cart/checkout with a filled cart), Contrast tab, Media Library column and filter, each new fix on Storefront + one block theme. **Not yet verified**, no logged-in browser session was available.
+- [ ] Add `screenshot-5.png` (store scan results table) and `screenshot-6.png` (Contrast tab) to the WordPress.org assets; captions are already in readme.txt.
+
 ## Phase 5 — Pro (Post-launch gate: ~500+ active installs — proposal §6 Phase 5, §12)
 
 Do not start these before the gate. Ship Pro with categories A–D first (proposal §4.2 scope note); remaining categories are months 6–18 expansions.

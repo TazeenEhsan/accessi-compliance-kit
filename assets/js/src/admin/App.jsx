@@ -1,5 +1,5 @@
 /**
- * Admin app shell: tab layout (Scan | History | Settings) using
+ * Admin app shell: tab layout (Dashboard | Scan | History | Alt text | Contrast | Settings) using
  * `@wordpress/components` (docs/admin.md §3).
  */
 import { useCallback, useState } from '@wordpress/element';
@@ -11,6 +11,7 @@ import ScanHistory from './ScanHistory';
 import Settings from './Settings';
 import Dashboard from './Dashboard';
 import AltTextAudit from './AltTextAudit';
+import ContrastChecker from './ContrastChecker';
 import ReviewPrompt from './ReviewPrompt';
 import { ajaxRequest } from './utils/ajax';
 
@@ -21,6 +22,7 @@ const TABS = [
 	{ name: 'scan', title: __( 'Scan', 'tazeen-store-accessibility-kit-for-woocommerce' ), className: 'tazeen-store-accessibility-kit-for-woocommerce-tab-scan' },
 	{ name: 'history', title: __( 'History', 'tazeen-store-accessibility-kit-for-woocommerce' ), className: 'tazeen-store-accessibility-kit-for-woocommerce-tab-history' },
 	{ name: 'alt', title: __( 'Alt text', 'tazeen-store-accessibility-kit-for-woocommerce' ), className: 'tazeen-store-accessibility-kit-for-woocommerce-tab-alt' },
+	{ name: 'contrast', title: __( 'Contrast', 'tazeen-store-accessibility-kit-for-woocommerce' ), className: 'tazeen-store-accessibility-kit-for-woocommerce-tab-contrast' },
 	{ name: 'settings', title: __( 'Settings', 'tazeen-store-accessibility-kit-for-woocommerce' ), className: 'tazeen-store-accessibility-kit-for-woocommerce-tab-settings' },
 ];
 
@@ -79,6 +81,10 @@ export default function App() {
 
 					if ( 'alt' === tab.name ) {
 						return <AltTextAudit settings={ settings } />;
+					}
+
+					if ( 'contrast' === tab.name ) {
+						return <ContrastChecker />;
 					}
 
 					if ( 'settings' === tab.name ) {

@@ -49,7 +49,7 @@ const fixItems = ( fixes, supportUrl ) => [
 		title: __( 'Will the fixes change my design or slow my store?', 'tazeen-store-accessibility-kit-for-woocommerce' ),
 		body: (
 			<p>
-				{ __( 'Only two fixes have a visual effect, and only for keyboard users: “Visible focus states” draws a high-contrast outline on the focused element, and “Skip to main content link” shows a link when it is focused. Performance impact is negligible: most fixes are PHP filters, and the rest load one small CSS/JS file only while enabled. No external requests, ever.', 'tazeen-store-accessibility-kit-for-woocommerce' ) }
+				{ __( 'Most fixes are invisible: they add screen-reader text and attributes. Four have a visible effect by design: “Visible focus states” outlines the element a keyboard user is on, “Skip to main content link” shows a link when it is focused, “Underline links in text” underlines links inside text, and “Respect reduce motion” stops animations, but only for visitors who asked their device for less motion. Performance impact is negligible: most fixes are PHP filters, and the rest load one small CSS/JS file only while enabled. No external requests, ever.', 'tazeen-store-accessibility-kit-for-woocommerce' ) }
 			</p>
 		),
 	},
@@ -117,7 +117,7 @@ const faqItems = () => [
 		),
 	},
 	{
-		title: __( 'Why are all nine fixes off by default?', 'tazeen-store-accessibility-kit-for-woocommerce' ),
+		title: __( 'Why are all fixes off by default?', 'tazeen-store-accessibility-kit-for-woocommerce' ),
 		body: (
 			<p>
 				{ __( 'Because every theme is different and we never alter your store without explicit opt-in. Recommended flow: run a scan, enable one fix, spot-check your store, repeat. Each fix switches off just as instantly.', 'tazeen-store-accessibility-kit-for-woocommerce' ) }
@@ -205,6 +205,21 @@ export const getSections = ( { fixes = [], supportUrl = '' } ) => [
 				),
 			},
 			{
+				title: __( 'Scan all key store pages at once', 'tazeen-store-accessibility-kit-for-woocommerce' ),
+				body: (
+					<>
+						<p>{ rich( __( 'Under the URL field, the <strong>Key store pages</strong> buttons fill in your home, shop, newest product, largest product category, cart, checkout and My Account pages. <strong>Scan all key store pages</strong> scans them one after another and shows a table of detected issues per page; click a page to see its full results. Every page is also saved to History.', 'tazeen-store-accessibility-kit-for-woocommerce' ) ) }</p>
+						<p>{ __( 'Add a product to your cart first. With an empty cart, WooCommerce shows an empty cart page and sends checkout back to the cart, so their forms are not scanned.', 'tazeen-store-accessibility-kit-for-woocommerce' ) }</p>
+					</>
+				),
+			},
+			{
+				title: __( 'Desktop and mobile scans', 'tazeen-store-accessibility-kit-for-woocommerce' ),
+				body: (
+					<p>{ rich( __( 'Choose <strong>Screen size</strong> before scanning. <strong>Mobile</strong> lays the page out at phone width (390px), so the mobile menu, filters and sticky add-to-cart bars your theme only shows on phones are checked too. Many issues only appear at one size, so scan your key pages at both.', 'tazeen-store-accessibility-kit-for-woocommerce' ) ) }</p>
+				),
+			},
+			{
 				title: __( 'Scan from the front end', 'tazeen-store-accessibility-kit-for-woocommerce' ),
 				body: (
 					<p>{ rich( __( 'While browsing your store logged in as an admin, click <strong>Scan this page</strong> in the admin bar — it opens the Scan tab with the current URL pre-filled.', 'tazeen-store-accessibility-kit-for-woocommerce' ) ) }</p>
@@ -252,9 +267,27 @@ export const getSections = ( { fixes = [], supportUrl = '' } ) => [
 	},
 	{
 		id: 'fixes',
-		title: __( 'The Nine Fixes', 'tazeen-store-accessibility-kit-for-woocommerce' ),
+		title: __( 'The Fixes', 'tazeen-store-accessibility-kit-for-woocommerce' ),
 		intro: rich( __( 'Enable each fix under <strong>WooCommerce → Accessibility → Settings</strong>. Each is independent, off by default, and instant to switch off again. Recommended: enable one at a time and re-check your store.', 'tazeen-store-accessibility-kit-for-woocommerce' ) ),
 		items: fixItems( fixes, supportUrl ),
+	},
+	{
+		id: 'tools',
+		title: __( 'Contrast and Image Tools', 'tazeen-store-accessibility-kit-for-woocommerce' ),
+		items: [
+			{
+				title: __( 'Color contrast checker', 'tazeen-store-accessibility-kit-for-woocommerce' ),
+				body: (
+					<p>{ rich( __( 'The <strong>Contrast</strong> tab checks any text and background color pair against WCAG 2.1: normal and large text at AA and AAA, plus the 3:1 minimum for buttons, icons and form borders. When text fails AA it suggests the closest color that passes, so you can update your theme’s price, sale badge or button colors without redesigning. It runs in your browser and saves nothing.', 'tazeen-store-accessibility-kit-for-woocommerce' ) ) }</p>
+				),
+			},
+			{
+				title: __( 'Alt text column in the Media Library', 'tazeen-store-accessibility-kit-for-woocommerce' ),
+				body: (
+					<p>{ rich( __( 'In <strong>Media → Library</strong> (list view) an <strong>Alt text</strong> column shows each image’s alt text, or <strong>Missing</strong> in red. Choose <strong>Missing alt text</strong> in the filter dropdown and click <strong>Filter</strong> to list only the images that still need it. This covers every image on your site, not just product images.', 'tazeen-store-accessibility-kit-for-woocommerce' ) ) }</p>
+				),
+			},
+		],
 	},
 	{
 		id: 'statement',

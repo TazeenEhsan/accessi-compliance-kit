@@ -85,7 +85,8 @@ class Plugin {
 	}
 
 	/**
-	 * Register admin services (menu, dashboard widget, settings, scan page, alt-text audit, review prompt).
+	 * Register admin services (menu, dashboard widget, settings, scan page, alt-text audit,
+	 * media alt column, review prompt).
 	 *
 	 * @return void
 	 */
@@ -96,6 +97,7 @@ class Plugin {
 		( new Admin\ScanPage() )->register();
 		( new Admin\SettingsPage() )->register();
 		( new Admin\AltTextAudit() )->register();
+		( new Admin\MediaAltColumn() )->register();
 		( new Admin\ReviewPrompt( new Scanner\ScanStorage() ) )->register();
 		( new Admin\DashboardWidget( new Scanner\ScanStorage() ) )->register();
 		( new Admin\EmailReminder() )->register();

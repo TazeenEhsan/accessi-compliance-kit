@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Store Accessibility Kit for WooCommerce 1.1.0\n"
+"Project-Id-Version: Store Accessibility Kit for WooCommerce 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/accessi-compliance-kit\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-05T21:05:27+00:00\n"
+"POT-Creation-Date: 2026-12-22T17:05:46+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: tazeen-store-accessibility-kit-for-woocommerce\n"
@@ -34,14 +34,14 @@ msgstr ""
 #: src/Admin/AdminMenu.php:61
 #: src/Admin/AdminMenu.php:85
 #: src/Admin/AdminMenu.php:86
-#: assets/js/src/admin/App.jsx:57
+#: assets/js/src/admin/App.jsx:59
 msgid "Accessibility"
 msgstr ""
 
 #: src/Admin/AdminMenu.php:73
 #: src/Admin/AdminMenu.php:74
 #: src/Admin/PluginLinks.php:44
-#: assets/js/src/admin/App.jsx:20
+#: assets/js/src/admin/App.jsx:21
 msgid "Dashboard"
 msgstr ""
 
@@ -73,25 +73,25 @@ msgid "View full results"
 msgstr ""
 
 #: src/Admin/DashboardWidget.php:134
-#: src/Admin/ScanPage.php:101
+#: src/Admin/ScanPage.php:102
 #: assets/js/src/admin/ScanHistory.jsx:90
 msgid "Critical"
 msgstr ""
 
 #: src/Admin/DashboardWidget.php:135
-#: src/Admin/ScanPage.php:102
+#: src/Admin/ScanPage.php:103
 #: assets/js/src/admin/ScanHistory.jsx:91
 msgid "Serious"
 msgstr ""
 
 #: src/Admin/DashboardWidget.php:136
-#: src/Admin/ScanPage.php:103
+#: src/Admin/ScanPage.php:104
 #: assets/js/src/admin/ScanHistory.jsx:92
 msgid "Moderate"
 msgstr ""
 
 #: src/Admin/DashboardWidget.php:137
-#: src/Admin/ScanPage.php:104
+#: src/Admin/ScanPage.php:105
 #: assets/js/src/admin/ScanHistory.jsx:93
 msgid "Minor"
 msgstr ""
@@ -115,13 +115,71 @@ msgstr ""
 #: src/Admin/GuidePage.php:53
 #: src/Admin/GuidePage.php:54
 #: src/Admin/PluginLinks.php:49
-#: assets/js/src/admin/App.jsx:65
+#: assets/js/src/admin/App.jsx:67
 #: assets/js/src/guide/App.jsx:82
 msgid "User Guide"
 msgstr ""
 
+#: src/Admin/MediaAltColumn.php:49
+#: assets/js/src/admin/App.jsx:24
+msgid "Alt text"
+msgstr ""
+
+#: src/Admin/MediaAltColumn.php:68
+msgid "Not an image"
+msgstr ""
+
+#: src/Admin/MediaAltColumn.php:77
+msgid "Missing"
+msgstr ""
+
+#: src/Admin/MediaAltColumn.php:103
+msgid "Filter by alt text"
+msgstr ""
+
+#: src/Admin/MediaAltColumn.php:104
+msgid "Any alt text"
+msgstr ""
+
+#: src/Admin/MediaAltColumn.php:106
+msgid "Missing alt text"
+msgstr ""
+
 #: src/Admin/ReviewPrompt.php:118
 msgid "Unknown choice."
+msgstr ""
+
+#: src/Admin/ScanPage.php:168
+msgid "Home"
+msgstr ""
+
+#: src/Admin/ScanPage.php:177
+msgid "Shop"
+msgstr ""
+
+#: src/Admin/ScanPage.php:186
+#: assets/js/src/admin/AltTextAudit.jsx:129
+#: assets/js/src/admin/Settings.jsx:11
+msgid "Product"
+msgstr ""
+
+#: src/Admin/ScanPage.php:195
+msgid "Category"
+msgstr ""
+
+#: src/Admin/ScanPage.php:201
+#: src/Fixes/IconButtonAriaFix.php:91
+#: assets/js/src/admin/Settings.jsx:13
+msgid "Cart"
+msgstr ""
+
+#: src/Admin/ScanPage.php:202
+#: assets/js/src/admin/Settings.jsx:12
+msgid "Checkout"
+msgstr ""
+
+#: src/Admin/ScanPage.php:203
+msgid "My account"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:66
@@ -156,25 +214,57 @@ msgstr ""
 msgid "Adds a high-contrast focus outline to links, buttons, and form controls."
 msgstr ""
 
-#: src/Fixes/IconButtonAriaFix.php:37
-msgid "Icon button labels"
+#: src/Fixes/FormFieldLabelsFix.php:37
+msgid "Search and form field labels"
 msgstr ""
 
-#: src/Fixes/IconButtonAriaFix.php:45
-msgid "Adds accessible names to icon-only cart, search, and wishlist controls."
+#: src/Fixes/FormFieldLabelsFix.php:45
+msgid "Gives search boxes, newsletter, coupon and review fields that have no label an accessible name from their placeholder. Labelled fields are not changed (WCAG 1.3.1, 4.1.2)."
 msgstr ""
 
-#: src/Fixes/IconButtonAriaFix.php:90
-#: assets/js/src/admin/Settings.jsx:13
-msgid "Cart"
-msgstr ""
-
-#: src/Fixes/IconButtonAriaFix.php:91
+#: src/Fixes/FormFieldLabelsFix.php:72
+#: src/Fixes/IconButtonAriaFix.php:92
 msgid "Search"
 msgstr ""
 
-#: src/Fixes/IconButtonAriaFix.php:92
+#: src/Fixes/IconButtonAriaFix.php:38
+msgid "Icon button labels"
+msgstr ""
+
+#: src/Fixes/IconButtonAriaFix.php:46
+msgid "Adds accessible names to icon-only cart, search, and wishlist controls, and to \"+\" / \"−\" quantity buttons."
+msgstr ""
+
+#: src/Fixes/IconButtonAriaFix.php:93
 msgid "Wishlist"
+msgstr ""
+
+#: src/Fixes/IconButtonAriaFix.php:94
+msgid "Increase quantity"
+msgstr ""
+
+#: src/Fixes/IconButtonAriaFix.php:95
+msgid "Decrease quantity"
+msgstr ""
+
+#: src/Fixes/LinkUnderlineFix.php:33
+msgid "Underline links in text"
+msgstr ""
+
+#: src/Fixes/LinkUnderlineFix.php:41
+msgid "Underlines links inside page, post, product description and review text so they don't rely on colour alone. Buttons and menus are not changed (WCAG 1.4.1)."
+msgstr ""
+
+#: src/Fixes/NewTabWarningFix.php:35
+msgid "New tab warnings"
+msgstr ""
+
+#: src/Fixes/NewTabWarningFix.php:43
+msgid "Tells screen-reader users when a link opens in a new tab, using hidden text. Nothing visible changes (WCAG 3.2.5)."
+msgstr ""
+
+#: src/Fixes/NewTabWarningFix.php:70
+msgid "(opens in a new tab)"
 msgstr ""
 
 #: src/Fixes/PositiveTabindexFix.php:35
@@ -203,6 +293,14 @@ msgstr ""
 
 #: src/Fixes/ProductImageAltFix.php:38
 msgid "Fills in missing alt text on product images using the product title."
+msgstr ""
+
+#: src/Fixes/ReducedMotionFix.php:36
+msgid "Respect \"reduce motion\""
+msgstr ""
+
+#: src/Fixes/ReducedMotionFix.php:44
+msgid "For visitors who turned on \"reduce motion\" in their device settings, stops animations and smooth scrolling and pauses autoplaying videos. Other visitors see no change (WCAG 2.3.3, 2.2.2)."
 msgstr ""
 
 #: src/Fixes/SkipLinkFix.php:40
@@ -234,7 +332,7 @@ msgid "You are not allowed to run scans."
 msgstr ""
 
 #: src/Scanner/ScanController.php:73
-#: assets/js/src/admin/ScanRunner.jsx:86
+#: assets/js/src/admin/ScanRunner.jsx:69
 msgid "The scan URL must be on this site."
 msgstr ""
 
@@ -264,7 +362,7 @@ msgid "You are not allowed to export scans."
 msgstr ""
 
 #: src/Scanner/ScannerAssets.php:129
-#: assets/js/src/admin/ScanRunner.jsx:168
+#: assets/js/src/admin/ScanRunner.jsx:173
 msgid "Scan this page"
 msgstr ""
 
@@ -286,7 +384,7 @@ msgid "You are not allowed to generate the accessibility statement."
 msgstr ""
 
 #: src/Statement/StatementGenerator.php:131
-#: assets/js/src/guide/content.jsx:261
+#: assets/js/src/guide/content.jsx:294
 msgid "Accessibility Statement"
 msgstr ""
 
@@ -356,11 +454,6 @@ msgstr[1] ""
 msgid "Image"
 msgstr ""
 
-#: assets/js/src/admin/AltTextAudit.jsx:129
-#: assets/js/src/admin/Settings.jsx:11
-msgid "Product"
-msgstr ""
-
 #: assets/js/src/admin/AltTextAudit.jsx:147
 msgid "(no title)"
 msgstr ""
@@ -395,20 +488,105 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: assets/js/src/admin/App.jsx:21
+#: assets/js/src/admin/App.jsx:22
 msgid "Scan"
 msgstr ""
 
-#: assets/js/src/admin/App.jsx:22
+#: assets/js/src/admin/App.jsx:23
 msgid "History"
 msgstr ""
 
-#: assets/js/src/admin/App.jsx:23
-msgid "Alt text"
+#: assets/js/src/admin/App.jsx:25
+msgid "Contrast"
 msgstr ""
 
-#: assets/js/src/admin/App.jsx:24
+#: assets/js/src/admin/App.jsx:26
 msgid "Settings"
+msgstr ""
+
+#: assets/js/src/admin/ContrastChecker.jsx:120
+msgid "Enter a hex color, for example #1d2327."
+msgstr ""
+
+#. translators: %s: field label such as "Text color".
+#: assets/js/src/admin/ContrastChecker.jsx:128
+msgid "%s picker"
+msgstr ""
+
+#: assets/js/src/admin/ContrastChecker.jsx:150
+msgid "Normal text, AA (WCAG 1.4.3)"
+msgstr ""
+
+#: assets/js/src/admin/ContrastChecker.jsx:151
+msgid "Large text, AA (WCAG 1.4.3)"
+msgstr ""
+
+#: assets/js/src/admin/ContrastChecker.jsx:152
+msgid "Buttons, icons and form borders (WCAG 1.4.11)"
+msgstr ""
+
+#: assets/js/src/admin/ContrastChecker.jsx:153
+msgid "Normal text, AAA (WCAG 1.4.6)"
+msgstr ""
+
+#: assets/js/src/admin/ContrastChecker.jsx:154
+msgid "Large text, AAA (WCAG 1.4.6)"
+msgstr ""
+
+#: assets/js/src/admin/ContrastChecker.jsx:163
+#: assets/js/src/guide/content.jsx:279
+msgid "Color contrast checker"
+msgstr ""
+
+#: assets/js/src/admin/ContrastChecker.jsx:167
+msgid "Check your brand colors, price and sale badge colors, and button colors before you change your theme. Low contrast is the most common issue the scanner finds on store pages. Large text means at least 24px, or 18.66px bold."
+msgstr ""
+
+#: assets/js/src/admin/ContrastChecker.jsx:172
+msgid "Text color"
+msgstr ""
+
+#: assets/js/src/admin/ContrastChecker.jsx:178
+msgid "Background color"
+msgstr ""
+
+#: assets/js/src/admin/ContrastChecker.jsx:189
+msgid "Swap colors"
+msgstr ""
+
+#. translators: %s: contrast ratio such as "4.54".
+#: assets/js/src/admin/ContrastChecker.jsx:198
+msgid "Contrast ratio: %s:1"
+msgstr ""
+
+#: assets/js/src/admin/ContrastChecker.jsx:208
+msgid "Normal text: Organic cotton T-shirt — $24.00"
+msgstr ""
+
+#: assets/js/src/admin/ContrastChecker.jsx:211
+msgid "Large text: Summer sale"
+msgstr ""
+
+#: assets/js/src/admin/ContrastChecker.jsx:223
+msgid "Pass"
+msgstr ""
+
+#: assets/js/src/admin/ContrastChecker.jsx:224
+msgid "Fail"
+msgstr ""
+
+#. translators: 1: check name, 2: minimum ratio such as "4.5".
+#: assets/js/src/admin/ContrastChecker.jsx:228
+msgid "%1$s — needs %2$s:1"
+msgstr ""
+
+#. translators: 1: suggested hex color, 2: contrast ratio.
+#: assets/js/src/admin/ContrastChecker.jsx:247
+msgid "Closest text color that passes AA: %1$s (%2$s:1)"
+msgstr ""
+
+#: assets/js/src/admin/ContrastChecker.jsx:253
+msgid "Use this color"
 msgstr ""
 
 #: assets/js/src/admin/Dashboard.jsx:47
@@ -504,36 +682,79 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-#: assets/js/src/admin/ScanRunner.jsx:108
-msgid "The scan could not be completed."
-msgstr ""
-
-#: assets/js/src/admin/ScanRunner.jsx:140
-msgid "The page could not be loaded for scanning."
-msgstr ""
-
-#: assets/js/src/admin/ScanRunner.jsx:150
-msgid "The scan timed out. Please try again."
-msgstr ""
-
-#: assets/js/src/admin/ScanRunner.jsx:159
+#: assets/js/src/admin/ScanRunner.jsx:129
 msgid "Page URL to scan"
 msgstr ""
 
-#: assets/js/src/admin/ScanRunner.jsx:160
+#: assets/js/src/admin/ScanRunner.jsx:130
 msgid "Must be a URL on this site."
 msgstr ""
 
-#: assets/js/src/admin/ScanRunner.jsx:167
+#: assets/js/src/admin/ScanRunner.jsx:137
+msgid "Key store pages"
+msgstr ""
+
+#: assets/js/src/admin/ScanRunner.jsx:139
+msgid "Key store pages:"
+msgstr ""
+
+#: assets/js/src/admin/ScanRunner.jsx:157
+msgid "Screen size"
+msgstr ""
+
+#: assets/js/src/admin/ScanRunner.jsx:158
+msgid "Mobile scans lay the page out at phone width (390px), so menus, filters and sticky bars that only appear on phones are checked too."
+msgstr ""
+
+#: assets/js/src/admin/ScanRunner.jsx:161
+msgid "Desktop (1280px)"
+msgstr ""
+
+#: assets/js/src/admin/ScanRunner.jsx:162
+msgid "Mobile (390px)"
+msgstr ""
+
+#: assets/js/src/admin/ScanRunner.jsx:172
 msgid "Scanning…"
 msgstr ""
 
-#: assets/js/src/admin/ScanRunner.jsx:178
+#. translators: %d: number of key store pages.
+#: assets/js/src/admin/ScanRunner.jsx:179
+msgid "Scan all %d key store pages"
+msgstr ""
+
+#: assets/js/src/admin/ScanRunner.jsx:189
+msgid "Tip: add a product to your cart first, so the cart and checkout pages show their full forms when they are scanned."
+msgstr ""
+
+#. translators: 1: current page number, 2: total pages, 3: page name such as "Cart".
+#: assets/js/src/admin/ScanRunner.jsx:197
+msgid "Scanning page %1$d of %2$d: %3$s…"
+msgstr ""
+
+#: assets/js/src/admin/ScanRunner.jsx:212
 msgid "Scan complete. Detected issues are shown below."
 msgstr ""
 
-#: assets/js/src/admin/Settings.jsx:12
-msgid "Checkout"
+#: assets/js/src/admin/ScanRunner.jsx:220
+msgid "Store scan complete. Choose a page to see its detected issues."
+msgstr ""
+
+#: assets/js/src/admin/ScanRunner.jsx:221
+msgid "Store scan in progress"
+msgstr ""
+
+#: assets/js/src/admin/ScanRunner.jsx:225
+msgid "Page"
+msgstr ""
+
+#: assets/js/src/admin/ScanRunner.jsx:232
+msgid "Actions"
+msgstr ""
+
+#. translators: %s: page name such as "Cart".
+#: assets/js/src/admin/ScanRunner.jsx:252
+msgid "View issues on %s"
 msgstr ""
 
 #: assets/js/src/admin/Settings.jsx:14
@@ -558,6 +779,18 @@ msgstr ""
 
 #: assets/js/src/admin/utils/ajax.js:29
 msgid "Request failed."
+msgstr ""
+
+#: assets/js/src/admin/utils/iframeScan.js:100
+msgid "The scan could not be completed."
+msgstr ""
+
+#: assets/js/src/admin/utils/iframeScan.js:130
+msgid "The page could not be loaded for scanning."
+msgstr ""
+
+#: assets/js/src/admin/utils/iframeScan.js:138
+msgid "The scan timed out. Please try again."
 msgstr ""
 
 #: assets/js/src/guide/App.jsx:84
@@ -640,7 +873,7 @@ msgid "Will the fixes change my design or slow my store?"
 msgstr ""
 
 #: assets/js/src/guide/content.jsx:52
-msgid "Only two fixes have a visual effect, and only for keyboard users: “Visible focus states” draws a high-contrast outline on the focused element, and “Skip to main content link” shows a link when it is focused. Performance impact is negligible: most fixes are PHP filters, and the rest load one small CSS/JS file only while enabled. No external requests, ever."
+msgid "Most fixes are invisible: they add screen-reader text and attributes. Four have a visible effect by design: “Visible focus states” outlines the element a keyboard user is on, “Skip to main content link” shows a link when it is focused, “Underline links in text” underlines links inside text, and “Respect reduce motion” stops animations, but only for visitors who asked their device for less motion. Performance impact is negligible: most fixes are PHP filters, and the rest load one small CSS/JS file only while enabled. No external requests, ever."
 msgstr ""
 
 #: assets/js/src/guide/content.jsx:57
@@ -692,7 +925,7 @@ msgid "Yes — the plugin targets WooCommerce stores specifically. Requirements:
 msgstr ""
 
 #: assets/js/src/guide/content.jsx:120
-msgid "Why are all nine fixes off by default?"
+msgid "Why are all fixes off by default?"
 msgstr ""
 
 #: assets/js/src/guide/content.jsx:123
@@ -804,225 +1037,261 @@ msgid "Results appear grouped by severity. Expand a row to see the affected elem
 msgstr ""
 
 #: assets/js/src/guide/content.jsx:208
-msgid "Scan from the front end"
+msgid "Scan all key store pages at once"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:210
-msgid "While browsing your store logged in as an admin, click <strong>Scan this page</strong> in the admin bar — it opens the Scan tab with the current URL pre-filled."
+#: assets/js/src/guide/content.jsx:211
+msgid "Under the URL field, the <strong>Key store pages</strong> buttons fill in your home, shop, newest product, largest product category, cart, checkout and My Account pages. <strong>Scan all key store pages</strong> scans them one after another and shows a table of detected issues per page; click a page to see its full results. Every page is also saved to History."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:214
-msgid "Scan history"
+#: assets/js/src/guide/content.jsx:212
+msgid "Add a product to your cart first. With an empty cart, WooCommerce shows an empty cart page and sends checkout back to the cart, so their forms are not scanned."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:216
-msgid "The <strong>History</strong> tab lists past scans (date, URL, status, per-severity counts). Click a row to reopen its full results, or use <strong>Export CSV</strong> to download the history (dates, URLs and severity counts) as a spreadsheet. Results are stored in your own database and never leave your server."
+#: assets/js/src/guide/content.jsx:217
+msgid "Desktop and mobile scans"
+msgstr ""
+
+#: assets/js/src/guide/content.jsx:219
+msgid "Choose <strong>Screen size</strong> before scanning. <strong>Mobile</strong> lays the page out at phone width (390px), so the mobile menu, filters and sticky add-to-cart bars your theme only shows on phones are checked too. Many issues only appear at one size, so scan your key pages at both."
 msgstr ""
 
 #: assets/js/src/guide/content.jsx:223
-msgid "Understanding Results"
+msgid "Scan from the front end"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:226
-msgid "The four severity levels"
+#: assets/js/src/guide/content.jsx:225
+msgid "While browsing your store logged in as an admin, click <strong>Scan this page</strong> in the admin bar — it opens the Scan tab with the current URL pre-filled."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:230
-msgid "<strong>Critical</strong> — blocks some users completely (e.g. an image conveying information with no text alternative)."
+#: assets/js/src/guide/content.jsx:229
+msgid "Scan history"
 msgstr ""
 
 #: assets/js/src/guide/content.jsx:231
-msgid "<strong>Serious</strong> — makes a core task very difficult (e.g. form fields without labels)."
+msgid "The <strong>History</strong> tab lists past scans (date, URL, status, per-severity counts). Click a row to reopen its full results, or use <strong>Export CSV</strong> to download the history (dates, URLs and severity counts) as a spreadsheet. Results are stored in your own database and never leave your server."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:232
-msgid "<strong>Moderate</strong> — causes real friction but usually has a workaround."
+#: assets/js/src/guide/content.jsx:238
+msgid "Understanding Results"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:233
-msgid "<strong>Minor</strong> — polish-level problems still worth cleaning up."
+#: assets/js/src/guide/content.jsx:241
+msgid "The four severity levels"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:235
-msgid "Work top-down: clear Critical and Serious issues first."
-msgstr ""
-
-#: assets/js/src/guide/content.jsx:240
-msgid "Why “detected issues” and not “violations”?"
-msgstr ""
-
-#: assets/js/src/guide/content.jsx:242
-msgid "Automated results always include findings that need human interpretation — for example contrast on decorative elements, or alternative text that exists but is unhelpful. We report what the engine detected and leave the judgment to you."
+#: assets/js/src/guide/content.jsx:245
+msgid "<strong>Critical</strong> — blocks some users completely (e.g. an image conveying information with no text alternative)."
 msgstr ""
 
 #: assets/js/src/guide/content.jsx:246
-msgid "What automated scans can and cannot find"
+msgid "<strong>Serious</strong> — makes a core task very difficult (e.g. form fields without labels)."
+msgstr ""
+
+#: assets/js/src/guide/content.jsx:247
+msgid "<strong>Moderate</strong> — causes real friction but usually has a workaround."
 msgstr ""
 
 #: assets/js/src/guide/content.jsx:248
-msgid "Automated checkers — including the industry-standard axe-core engine this plugin bundles — reliably detect roughly a third to a half of WCAG issues. The rest (keyboard flows, meaningful alt text, content clarity, sensible focus order) need human judgment. Treat a clean scan as a good baseline, not proof of compliance."
+msgid "<strong>Minor</strong> — polish-level problems still worth cleaning up."
+msgstr ""
+
+#: assets/js/src/guide/content.jsx:250
+msgid "Work top-down: clear Critical and Serious issues first."
 msgstr ""
 
 #: assets/js/src/guide/content.jsx:255
-msgid "The Nine Fixes"
+msgid "Why “detected issues” and not “violations”?"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:256
+#: assets/js/src/guide/content.jsx:257
+msgid "Automated results always include findings that need human interpretation — for example contrast on decorative elements, or alternative text that exists but is unhelpful. We report what the engine detected and leave the judgment to you."
+msgstr ""
+
+#: assets/js/src/guide/content.jsx:261
+msgid "What automated scans can and cannot find"
+msgstr ""
+
+#: assets/js/src/guide/content.jsx:263
+msgid "Automated checkers — including the industry-standard axe-core engine this plugin bundles — reliably detect roughly a third to a half of WCAG issues. The rest (keyboard flows, meaningful alt text, content clarity, sensible focus order) need human judgment. Treat a clean scan as a good baseline, not proof of compliance."
+msgstr ""
+
+#: assets/js/src/guide/content.jsx:270
+msgid "The Fixes"
+msgstr ""
+
+#: assets/js/src/guide/content.jsx:271
 msgid "Enable each fix under <strong>WooCommerce → Accessibility → Settings</strong>. Each is independent, off by default, and instant to switch off again. Recommended: enable one at a time and re-check your store."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:264
+#: assets/js/src/guide/content.jsx:276
+msgid "Contrast and Image Tools"
+msgstr ""
+
+#: assets/js/src/guide/content.jsx:281
+msgid "The <strong>Contrast</strong> tab checks any text and background color pair against WCAG 2.1: normal and large text at AA and AAA, plus the 3:1 minimum for buttons, icons and form borders. When text fails AA it suggests the closest color that passes, so you can update your theme’s price, sale badge or button colors without redesigning. It runs in your browser and saves nothing."
+msgstr ""
+
+#: assets/js/src/guide/content.jsx:285
+msgid "Alt text column in the Media Library"
+msgstr ""
+
+#: assets/js/src/guide/content.jsx:287
+msgid "In <strong>Media → Library</strong> (list view) an <strong>Alt text</strong> column shows each image’s alt text, or <strong>Missing</strong> in red. Choose <strong>Missing alt text</strong> in the filter dropdown and click <strong>Filter</strong> to list only the images that still need it. This covers every image on your site, not just product images."
+msgstr ""
+
+#: assets/js/src/guide/content.jsx:297
 msgid "Create the statement page"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:267
+#: assets/js/src/guide/content.jsx:300
 msgid "Go to <strong>WooCommerce → Accessibility</strong> and find the <strong>Accessibility Statement</strong> card."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:268
+#: assets/js/src/guide/content.jsx:301
 msgid "Click <strong>Create statement page</strong>. A WordPress page titled “Accessibility Statement” is created from an EAA-oriented English template, pre-filled with your site name, contact details, and the current date."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:269
+#: assets/js/src/guide/content.jsx:302
 msgid "If a statement page already exists, the plugin warns you instead of creating a duplicate; creating a fresh page is an explicit second action."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:274
+#: assets/js/src/guide/content.jsx:307
 msgid "Edit before you publish"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:276
+#: assets/js/src/guide/content.jsx:309
 msgid "Treat the generated page as a strong draft, not a finished statement. It contains placeholders — notably the compliance level you claim and the “known limitations” section — that only you can fill in truthfully."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:280
+#: assets/js/src/guide/content.jsx:313
 msgid "Where to link it"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:282
+#: assets/js/src/guide/content.jsx:315
 msgid "Link the published page from your site footer — most stores put it next to the privacy policy."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:289
+#: assets/js/src/guide/content.jsx:322
 msgid "Notifications"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:292
+#: assets/js/src/guide/content.jsx:325
 msgid "Dashboard widget & admin-bar notice"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:294
+#: assets/js/src/guide/content.jsx:327
 msgid "The WordPress dashboard widget shows your last scan date and detected-issue counts by severity, with a link to the full results. An admin-bar notice appears when your most recent scan detected critical issues."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:298
+#: assets/js/src/guide/content.jsx:331
 msgid "Weekly email reminder (opt-in)"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:300
+#: assets/js/src/guide/content.jsx:333
 msgid "Enable it in <strong>Settings</strong> to get a weekly email nudging you to re-scan. It uses WP-Cron and your site’s normal mail configuration; no external service is involved."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:307
+#: assets/js/src/guide/content.jsx:340
 msgid "Troubleshooting"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:310
+#: assets/js/src/guide/content.jsx:343
 msgid "The scan times out or never finishes"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:312
+#: assets/js/src/guide/content.jsx:345
 msgid "The scanned page must load in an iframe from your own site. Security plugins or headers that block same-origin framing (<code>X-Frame-Options: DENY</code>, a strict <code>frame-ancestors</code> CSP) will prevent the scan — allow same-origin framing and retry. Scans also require you to be logged in as an admin; a scan fails if the URL redirects (e.g. to a login page)."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:316
+#: assets/js/src/guide/content.jsx:349
 msgid "“This URL is not part of this site.”"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:318
+#: assets/js/src/guide/content.jsx:351
 msgid "By design the scanner only accepts URLs on your own domain. Check for a different subdomain, protocol, or a trailing typo."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:322
+#: assets/js/src/guide/content.jsx:355
 msgid "The menu item is missing"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:324
+#: assets/js/src/guide/content.jsx:357
 msgid "The plugin registers nothing until WooCommerce 8.0+ is active — check the Plugins screen for WooCommerce. The menu lives under <strong>WooCommerce → Accessibility</strong> and requires an administrator account."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:328
+#: assets/js/src/guide/content.jsx:361
 msgid "A fix doesn’t seem to do anything"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:330
+#: assets/js/src/guide/content.jsx:363
 msgid "Most fixes are invisible by design (screen-reader text, <code>alt</code>/<code>aria</code> attributes). Verify with your browser’s element inspector, or re-run a scan of the same page and compare detected-issue counts. Also check for full-page caching — purge the cache after toggling a fix."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:334
+#: assets/js/src/guide/content.jsx:367
 msgid "The scan reports issues from my theme or page builder"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:336
+#: assets/js/src/guide/content.jsx:369
 msgid "The scanner reports everything on the rendered page regardless of origin. The per-issue guidance describes what needs to change; changes to theme markup need to happen in the theme (or a child theme), not in this plugin."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:343
+#: assets/js/src/guide/content.jsx:376
 msgid "Privacy & Data"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:346
+#: assets/js/src/guide/content.jsx:379
 msgid "What the plugin stores — and what leaves your site"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:349
+#: assets/js/src/guide/content.jsx:382
 msgid "Zero external calls. The axe-core engine ships inside the plugin, scans run in your browser, and results live in your database. No telemetry, no CDN, no accounts, no API keys."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:351
+#: assets/js/src/guide/content.jsx:384
 msgid "Scan results (one database table)"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:352
+#: assets/js/src/guide/content.jsx:385
 msgid "The plugin’s settings"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:353
+#: assets/js/src/guide/content.jsx:386
 msgid "The ID of the generated statement page"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:359
+#: assets/js/src/guide/content.jsx:392
 msgid "Deactivating vs. deleting"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:361
+#: assets/js/src/guide/content.jsx:394
 msgid "Deactivating keeps your data. <strong>Deleting</strong> the plugin via the Plugins screen removes the scans table and all plugin options. The generated Accessibility Statement page is a normal WordPress page and is never deleted automatically."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:368
+#: assets/js/src/guide/content.jsx:401
 msgid "For Developers"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:371
+#: assets/js/src/guide/content.jsx:404
 msgid "Prefixes, body classes & data"
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:374
+#: assets/js/src/guide/content.jsx:407
 msgid "All AJAX actions, options, hooks, CSS classes, and script handles are prefixed <code>accessibility_compliance_kit_for_woocommerce_</code> / <code>.tazeen-store-accessibility-kit-for-woocommerce-</code>."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:376
+#: assets/js/src/guide/content.jsx:409
 msgid "When any fix is active, <bodyTag/> gets the class <code>tazeen-store-accessibility-kit-for-woocommerce-fixes-active</code> plus one class per active fix — use these to scope your own CSS overrides."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:379
+#: assets/js/src/guide/content.jsx:412
 msgid "Scan results live in the <code>accessibility_compliance_kit_for_woocommerce_scans</code> table (with your site’s table prefix); treat it as read-only."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:380
+#: assets/js/src/guide/content.jsx:413
 msgid "Source JS is included under <code>assets/js/src/</code>; builds use <code>@wordpress/scripts</code>."
 msgstr ""
 
-#: assets/js/src/guide/content.jsx:388
+#: assets/js/src/guide/content.jsx:421
 msgid "FAQ"
 msgstr ""

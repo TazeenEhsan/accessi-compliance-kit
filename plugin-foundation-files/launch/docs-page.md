@@ -34,7 +34,7 @@ While browsing your store logged in as an admin, click **Scan this page** in the
 
 The **History** tab lists past scans (date, URL, status, per-severity counts). Click a row to reopen its full results. Results are stored in your own database and never leave your server.
 
-## 4. The nine fixes
+## 4. The fixes
 
 Enable each fix under **WooCommerce → Accessibility → Settings**. Each is independent; enable one at a time and re-check your store. All are OFF by default.
 
