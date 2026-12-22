@@ -26,11 +26,12 @@
 }
 
 .tazeen-store-accessibility-kit-for-woocommerce-scan-runner {
-	max-width: 480px;
+	max-width: 760px;
 	margin-bottom: 20px;
 }
 
 .tazeen-store-accessibility-kit-for-woocommerce-scan-runner .components-base-control {
+	max-width: 480px;
 	margin-bottom: 12px;
 }
 
@@ -308,8 +309,11 @@
 }
 
 .tazeen-store-accessibility-kit-for-woocommerce-batch-table {
-	max-width: 900px;
 	margin: 16px 0;
+}
+
+.tazeen-store-accessibility-kit-for-woocommerce-batch-table .components-button.is-link {
+	white-space: nowrap;
 }
 
 .tazeen-store-accessibility-kit-for-woocommerce-batch-table caption {

@@ -168,8 +168,9 @@ Scope note: these were added at the owner's request to compete for installs, out
 - [x] Contrast tab (`ContrastChecker.jsx`): WCAG 1.4.3/1.4.6/1.4.11 pass/fail and closest passing text color. Client-side only.
 - [x] `Admin/MediaAltColumn.php`: "Alt text" column and "Missing alt text" filter in Media → Library list view. Unit-tested.
 - [x] readme.txt rewritten; User Guide updated; version bumped to 1.2.0.
-- [ ] Manual browser pass on a real install: batch scan of all key pages at both viewports (incl. cart/checkout with a filled cart), Contrast tab, Media Library column and filter, each new fix on Storefront + one block theme. **Not yet verified**, no logged-in browser session was available.
-- [ ] Add `screenshot-5.png` (store scan results table) and `screenshot-6.png` (Contrast tab) to the WordPress.org assets; captions are already in readme.txt.
+- [x] Browser pass on the local install (2026-12-22, headless Chrome via Playwright, logged in as admin, Kadence theme, WooCommerce 10.9.4): batch scan of all 7 key pages at desktop with a filled cart (12s, every row opens its results); mobile scan of the cart; Contrast tab (#999/#fff = 2.84:1, all five checks fail, suggests #767676 at 4.54:1, "Use this color" applies it); Media Library column and "Missing alt text" filter (5 images, all flagged). Front end as a logged-out visitor with all new fixes on: no JS errors, no new axe violations on home/shop/2 products/cart, reduced-motion CSS applies only under `prefers-reduced-motion: reduce`; on markup added after load, new-tab warning, field labels, quantity labels and link underline all apply. Found and fixed: quantity labels missed steppers added after load (now observed); the batch results table was squeezed to 480px (runner widened to 760px). Test scans, cart item and the temporary session were removed afterwards.
+- [ ] Theme matrix for the new fixes: only Kadence was checked. Still to check on Storefront and a block theme (Twenty Twenty-Five).
+- [x] Added `screenshot-5.png` (store scan results table) and `screenshot-6.png` (Contrast tab) to `assets-for-wp.org/`, 1280px wide like the others; captions are in readme.txt. They still need uploading to the SVN `assets/` folder with the release.
 
 ## Phase 5 — Pro (Post-launch gate: ~500+ active installs — proposal §6 Phase 5, §12)
 

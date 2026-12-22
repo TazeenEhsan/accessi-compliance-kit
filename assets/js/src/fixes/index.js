@@ -70,9 +70,36 @@ const QUANTITY_CONTROL_SELECTOR = [
 const BARE_SYMBOL = /^[+\-\u2212\u2013]?$/;
 
 /**
+ * Label one quantity stepper if its name is missing or a bare "+"/"−" symbol.
+ *
+ * @param {Element} el     Candidate control.
+ * @param {Object}  labels Translated labels keyed by `increase`/`decrease`.
+ */
+function labelQuantityButton( el, labels ) {
+	if ( el.getAttribute( 'aria-label' ) || el.getAttribute( 'aria-labelledby' ) ) {
+		return;
+	}
+
+	const text = ( el.textContent || el.value || '' ).trim();
+
+	if ( ! BARE_SYMBOL.test( text ) ) {
+		return;
+	}
+
+	const classes = ( el.getAttribute( 'class' ) || '' ).toLowerCase();
+
+	if ( '+' === text || /\b(plus|increase|increment)\b/.test( classes ) ) {
+		el.setAttribute( 'aria-label', labels.increase );
+	} else if ( ( text && '+' !== text ) || /\b(minus|decrease|decrement)\b/.test( classes ) ) {
+		el.setAttribute( 'aria-label', labels.decrease );
+	}
+}
+
+/**
  * Name the "+" / "−" quantity steppers many WooCommerce themes add around
- * the quantity field. Only controls with no name, or a bare "+"/"−" symbol as
- * their name, are labelled.
+ * the quantity field, including steppers a theme script adds after load.
+ * Only controls with no name, or a bare "+"/"−" symbol as their name, are
+ * labelled.
  *
  * @param {Object} labels Translated labels keyed by `increase`/`decrease`.
  */
@@ -81,25 +108,10 @@ function fixQuantityButtons( labels ) {
 		return;
 	}
 
-	document.querySelectorAll( QUANTITY_CONTROL_SELECTOR ).forEach( ( el ) => {
-		if ( el.getAttribute( 'aria-label' ) || el.getAttribute( 'aria-labelledby' ) ) {
-			return;
-		}
+	const apply = ( root ) => eachMatch( root, QUANTITY_CONTROL_SELECTOR, ( el ) => labelQuantityButton( el, labels ) );
 
-		const text = ( el.textContent || el.value || '' ).trim();
-
-		if ( ! BARE_SYMBOL.test( text ) ) {
-			return;
-		}
-
-		const classes = ( el.getAttribute( 'class' ) || '' ).toLowerCase();
-
-		if ( '+' === text || /\b(plus|increase|increment)\b/.test( classes ) ) {
-			el.setAttribute( 'aria-label', labels.increase );
-		} else if ( ( text && '+' !== text ) || /\b(minus|decrease|decrement)\b/.test( classes ) ) {
-			el.setAttribute( 'aria-label', labels.decrease );
-		}
-	} );
+	apply( document.body );
+	onAddedElements( apply );
 }
 
 /**
